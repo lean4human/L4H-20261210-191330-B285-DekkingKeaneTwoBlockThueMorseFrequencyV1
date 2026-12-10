@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191330-B285-DekkingKeaneTwoBlockThueMorseFrequencyV1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\kappa_{\\mathrm{TM}}$ be the two-block substitution from arXiv:2202.13548v1 given by\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\nLet $x=x^{(00)}=x_0x_1\\cdots$ be its infinite binary fixed point with initial pair $00$, so that $x_0=x_1=0$ and, for every integer $n\\ge 0$,\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\nDoes the frequency of the letter $1$ exist and equal $1/2$? Equivalently, does the following limit hold?\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb N:0\\le n<N,\\ x_n=1\\}}{N}=\\frac12.$$",
+          "title": "Dekking–Keane Conjecture 4 on the one-letter frequency of the Thue–Morse two-block fixed point (v1)",
+          "value": "The conjecture asks for the exact limiting proportion of ones in a specific two-block fixed point with Kolakoski-like structure. It is the one-letter case of the broader frequency questions raised in the same section."
+        },
+        "zh": {
+          "statement": "设 $\\kappa_{\\mathrm{TM}}$ 为 arXiv:2202.13548v1 中的二字母块替换，其规则为\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\n令 $x=x^{(00)}=x_0x_1\\cdots$ 为该替换以 $00$ 开头的无限二元序列不动点，即 $x_0=x_1=0$，且对于每个整数 $n\\ge 0$，\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\n字母 $1$ 的频率是否存在且等于 $1/2$？等价地，下列极限是否成立？\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb N:0\\le n<N,\\ x_n=1\\}}{N}=\\frac12.$$",
+          "title": "Dekking–Keane 关于 Thue–Morse 二字母块替换不动点中 1 的频率的猜想 4（v1）",
+          "value": "该猜想要求确定具有类似 Kolakoski 序列结构的指定二字母块替换不动点中 1 的精确极限占比。它是同节提出的更一般的词频问题中的单字母情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Dekking",
+          "Mike Keane"
+        ],
+        "locator": "arXiv:2202.13548v1, §4, PDF p. 6, Conjecture 4. The table for the substitution, the 00 initial pair and the three recurrence relations are on p. 5.",
+        "path": "README.md",
+        "prior_credit": "Michel Dekking and Mike Keane pose Conjecture 4 for the 00 fixed point of the v1 substitution. The pinned TrureTuring declaration D5.S1.Words.TwoBlockSubstitution.ThueMorseFrequency.result establishes the full one-letter frequency limit for this fixed point. Dekking 与 Keane 在 v1 原文中针对以 00 开头的不动点提出猜想 4。所引 TrureTuring 固定声明给出该不动点完整的字母 1 的频率极限。",
+        "revision": "7ee0a4b5edde1979ed5a1056b3f63deb364d9a6b",
+        "sha256": "8525f2b9e5f0a88cf8135a9f0bd1211e55abee0cadb02b3a17ae1d8f8438e1c5"
+      },
+      "state": "preparing",
+      "target_digest": "ab9c5bbdcc77de03b1decc35709b64a846c7580a9d289145d60ba91f5957c867"
+    }
+  }
 }
