@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\kappa_{\\mathrm{TM}}$ be the two-block substitution from arXiv:2202.13548v1 given by\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$",
+      "id": "substitution-table",
+      "lean_fragment": "def DekkingKeaneTwoBlockTM.kappaTM : Bool → Bool → Fin 3 → Bool\n  | false, false => ![false, false, true]\n  | false, true => ![false, true, false]\n  | true, false => ![true, false, true]\n  | true, true => ![true, true, false]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x=x^{(00)}=x_0x_1\\cdots$ be its infinite binary fixed point with initial pair $00$, so that $x_0=x_1=0$ and, for every integer $n\\ge 0$,\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$",
+      "id": "fixed-point",
+      "lean_fragment": "def DekkingKeaneTwoBlockTM.tmFixed : ℕ → Bool\n  | 0 => false\n  | 1 => false\n  | n + 2 =>\n    if h : (n + 2) % 3 = 0 then DekkingKeaneTwoBlockTM.tmFixed (2 * ((n + 2) / 3))\n    else DekkingKeaneTwoBlockTM.kappaTM (DekkingKeaneTwoBlockTM.tmFixed (2 * ((n + 2) / 3))) (DekkingKeaneTwoBlockTM.tmFixed (2 * ((n + 2) / 3) + 1))\n      ⟨(n + 2) % 3, Nat.mod_lt _ (by decide)⟩\ntermination_by n => n\ndecreasing_by all_goals omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the frequency of the letter $1$ exist and equal $1/2$? Equivalently, does the following limit hold?\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb N:0\\le n<N,\\ x_n=1\\}}{N}=\\frac12.$$",
+      "id": "one-letter-frequency",
+      "lean_fragment": "def wishpool_target_prop : Prop := Filter.Tendsto\n    (fun N : ℕ => (((Finset.range N).filter (fun n => DekkingKeaneTwoBlockTM.tmFixed n = true)).card : ℝ) / N)\n    Filter.atTop (nhds (1 / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The alphabet is $\\{0,1\\}$, the positions start at zero, and the substitution acts on consecutive disjoint pairs starting at position zero. The limit ranges over all positive integer prefix lengths $N$, with real-valued counting ratios. The specified substitution table is that of arXiv:2202.13548v1.",
+      "id": "indexing-and-domain",
+      "lean_fragment": "def DekkingKeaneTwoBlockTM.tmFixed : ℕ → Bool\n  | 0 => false\n  | 1 => false\n  | n + 2 =>\n    if h : (n + 2) % 3 = 0 then DekkingKeaneTwoBlockTM.tmFixed (2 * ((n + 2) / 3))\n    else DekkingKeaneTwoBlockTM.kappaTM (DekkingKeaneTwoBlockTM.tmFixed (2 * ((n + 2) / 3))) (DekkingKeaneTwoBlockTM.tmFixed (2 * ((n + 2) / 3) + 1))\n      ⟨(n + 2) % 3, Nat.mod_lt _ (by decide)⟩\ntermination_by n => n\ndecreasing_by all_goals omega\n\n/-- Dekking–Keane Conjecture 4 for the substitution in arXiv:2202.13548v1. -/\ndef wishpool_target_prop : Prop := Filter.Tendsto\n    (fun N : ℕ => (((Finset.range N).filter (fun n => DekkingKeaneTwoBlockTM.tmFixed n = true)).card : ℝ) / N)\n    Filter.atTop (nhds (1 / 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ee0a4b5edde1979ed5a1056b3f63deb364d9a6b",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes Dekking and Keane’s v1 Conjecture 4 by encoding their substitution table and the word with prefix 00, then expressing the real frequency along all positive prefix lengths. The proof reference identifies the existing positive Lean result for that same limit.",
+      "credit": "Michel Dekking and Mike Keane proposed Conjecture 4 in Two-block substitutions and morphic words, arXiv:2202.13548v1, 28 February 2022, Section 4, pages 5–6. Trureturing’s pinned ThueMorseFrequency.result supplies the later formal proof.",
+      "motivation": "The v1 paper asks for an exact limiting statistic of its new Thue–Morse two-block fixed point. The frequency of the letter 1 is the explicitly numbered one-letter case of the factor-frequency questions on page 6.",
+      "statement": "Let $\\kappa_{\\mathrm{TM}}$ be the two-block substitution from arXiv:2202.13548v1 given by\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\nLet $x=x^{(00)}=x_0x_1\\cdots$ be its infinite binary fixed point with initial pair $00$, so that $x_0=x_1=0$ and, for every integer $n\\ge 0$,\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\nDoes the frequency of the letter $1$ exist and equal $1/2$? Equivalently, does the following limit hold?\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb N:0\\le n<N,\\ x_n=1\\}}{N}=\\frac12.$$",
+      "title": "Dekking–Keane Conjecture 4 on the one-letter frequency of the Thue–Morse two-block fixed point (v1)"
+    },
+    "zh": {
+      "contribution": "冻结目标逐项编码 v1 替换表与以 00 开头的不动点，并在实数中对全部正整数前缀长度表述字母 1 的频率极限。固定的 Lean 声明证明该极限成立。",
+      "credit": "Michel Dekking 与 Mike Keane 在 2022 年 2 月 28 日的 arXiv:2202.13548v1 第 4 节第 5–6 页提出并定义原题。后续完整形式化证明由固定的 Trureturing 声明 ThueMorseFrequency.result 给出。",
+      "motivation": "原文 v1 提出一个具有类似 Kolakoski 结构的二字母块替换不动点，并在同节考察因子频率。猜想 4 单独询问其中字母 1 的精确前缀极限频率。",
+      "statement": "设 $\\kappa_{\\mathrm{TM}}$ 为 arXiv:2202.13548v1 中的二字母块替换，其规则为\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\n令 $x=x^{(00)}=x_0x_1\\cdots$ 为该替换以 $00$ 开头的无限二元序列不动点，即 $x_0=x_1=0$，且对于每个整数 $n\\ge 0$，\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\n字母 $1$ 的频率是否存在且等于 $1/2$？等价地，下列极限是否成立？\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb N:0\\le n<N,\\ x_n=1\\}}{N}=\\frac12.$$",
+      "title": "Dekking–Keane 关于 Thue–Morse 二字母块替换不动点中 1 的频率的猜想 4（v1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191330-B285-DekkingKeaneTwoBlockThueMorseFrequencyV1",
+  "review_scope": {
+    "boundary_cases": "Positions zero and one encode the seed. The first recursive output at position two is true by the 00 image. The isolated Lean quotient at N = 0 does not affect the atTop limit.",
+    "correspondence": {
+      "conclusion": "The proposition asserts that the cardinality of the one positions in the length-N prefix divided by N converges to one half. Filter.Tendsto expresses existence with this prescribed limit.",
+      "correspondence": "The Boolean vectors encode the four literal images. For an output index 3q+r the residue r selects the first input, the second input, or the complement of the second input. Finset.range and filter encode the prefix and the letter predicate.",
+      "definitions": "Section 1 defines the action on successive disjoint pairs. Section 4, page 5, specifies the binary substitution table and the three zero-based recurrence equations. The frozen Lean definitions use Bool and Nat to encode this table and fixed word.",
+      "hypotheses": "The substitution is fixed to the v1 table and the sequence to its prefix 00. The ratio is evaluated in the reals along positive integer prefix lengths with all indices from zero up to the prefix length excluded at its upper endpoint.",
+      "reviewer": "site-review-s9e6Jr_b5_lgRaqL9YkxufJja1cOdMjvjCnvdTofssI",
+      "scope": "The target is the full positive statement of the numbered v1 Conjecture 4 for the fixed word with prefix 00. The four-word language questions and the general or specified longer-factor frequencies have independent source passages.",
+      "source_statement": "Conjecture 4 on page 6 of arXiv:2202.13548v1 asserts that the frequency of 1 in the word with initial pair 00 exists and equals one half."
+    },
+    "dependencies": "The target uses Mathlib for the natural recursion obligations, finite prefix counts and real filter convergence. The separate proof file imports the pinned upstream result for those same definitions.",
+    "domains": "Binary letters are encoded by Bool, positions and prefix lengths by Nat, output positions within each triple by Fin 3, and the counting quotient and limit by the reals.",
+    "nonvacuity": "The four rows define a total substitution on binary pairs. The recursive input indices are strictly smaller in each branch, which gives a defined infinite word, and natural prefix lengths are unbounded.",
+    "preparer": "site-publication-7ee0a4b5edde1979ed5a1056b3f63deb364d9a6b",
+    "reviewer": "site-review-s9e6Jr_b5_lgRaqL9YkxufJja1cOdMjvjCnvdTofssI",
+    "source_sha256": "8525f2b9e5f0a88cf8135a9f0bd1211e55abee0cadb02b3a17ae1d8f8438e1c5",
+    "target_digest": "ab9c5bbdcc77de03b1decc35709b64a846c7580a9d289145d60ba91f5957c867"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Dekking",
+      "Mike Keane"
+    ],
+    "locator": "arXiv:2202.13548v1, §4, PDF p. 6, Conjecture 4. The table for the substitution, the 00 initial pair and the three recurrence relations are on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Michel Dekking and Mike Keane pose Conjecture 4 for the 00 fixed point of the v1 substitution. The pinned TrureTuring declaration D5.S1.Words.TwoBlockSubstitution.ThueMorseFrequency.result establishes the full one-letter frequency limit for this fixed point. Dekking 与 Keane 在 v1 原文中针对以 00 开头的不动点提出猜想 4。所引 TrureTuring 固定声明给出该不动点完整的字母 1 的频率极限。",
+    "revision": "7ee0a4b5edde1979ed5a1056b3f63deb364d9a6b",
+    "sha256": "8525f2b9e5f0a88cf8135a9f0bd1211e55abee0cadb02b3a17ae1d8f8438e1c5"
+  },
+  "source_digest": "8525f2b9e5f0a88cf8135a9f0bd1211e55abee0cadb02b3a17ae1d8f8438e1c5",
+  "sources": {
+    "README.md": {
+      "sha256": "8525f2b9e5f0a88cf8135a9f0bd1211e55abee0cadb02b3a17ae1d8f8438e1c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The two-block substitution in Section 4 of arXiv:2202.13548v1. -/\ndef DekkingKeaneTwoBlockTM.kappaTM : Bool → Bool → Fin 3 → Bool\n  | false, false => ![false, false, true]\n  | false, true => ![false, true, false]\n  | true, false => ![true, false, true]\n  | true, true => ![true, true, false]\n\n/-- Its fixed point with the initial pair 00, with positions indexed from zero. -/\ndef DekkingKeaneTwoBlockTM.tmFixed : ℕ → Bool\n  | 0 => false\n  | 1 => false\n  | n + 2 =>\n    if h : (n + 2) % 3 = 0 then DekkingKeaneTwoBlockTM.tmFixed (2 * ((n + 2) / 3))\n    else DekkingKeaneTwoBlockTM.kappaTM (DekkingKeaneTwoBlockTM.tmFixed (2 * ((n + 2) / 3))) (DekkingKeaneTwoBlockTM.tmFixed (2 * ((n + 2) / 3) + 1))\n      ⟨(n + 2) % 3, Nat.mod_lt _ (by decide)⟩\ntermination_by n => n\ndecreasing_by all_goals omega\n\n/-- Dekking–Keane Conjecture 4 for the substitution in arXiv:2202.13548v1. -/\ndef wishpool_target_prop : Prop := Filter.Tendsto\n    (fun N : ℕ => (((Finset.range N).filter (fun n => DekkingKeaneTwoBlockTM.tmFixed n = true)).card : ℝ) / N)\n    Filter.atTop (nhds (1 / 2))\n",
+    "state": "preparing",
+    "target_digest": "ab9c5bbdcc77de03b1decc35709b64a846c7580a9d289145d60ba91f5957c867"
+  },
+  "target_id": "proposition"
+}

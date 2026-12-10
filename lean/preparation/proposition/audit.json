@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All four binary input cases appear, including 00 and 11. Fin 3 permits precisely the output positions zero, one and two.",
+      "clause": "substitution-table",
+      "conclusion": "For input letters a and b the three output letters are a, b and the complement of b, as read directly from the four rows.",
+      "definitions": "The ordered triple vectors encode the four images 001, 010, 101 and 110 in the order 00, 01, 10 and 11.",
+      "dependencies": "The table uses Bool and Mathlib vector notation interpreted as a function from Fin 3 to Bool.",
+      "hypotheses": "The chosen map is exactly the table printed in the v1 substitution definition in Section 4 of the paper.",
+      "nonvacuity": "Both Boolean values occur and every pair has an explicit length-three image, so the rule defines a total map.",
+      "quantifiers": "The table exhausts the four inputs of two Boolean letters and gives a value at each of the three output positions.",
+      "scope_and_credit": "The literal substitution is the definition given by Michel Dekking and Mike Keane in arXiv:2202.13548v1, page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q equal to zero the first two equations agree with the declared seed, and the third gives true from the image of 00.",
+      "clause": "fixed-point",
+      "conclusion": "For outputs 3q, 3q+1 and 3q+2 the equations return the first input, the second input and its complement, respectively.",
+      "definitions": "The function tmFixed fixes both initial letters to false and reads the appropriate output of the pair at positions 2q and 2q+1.",
+      "dependencies": "Natural division and remainder, the finite triple index and the four table entries determine the recursion.",
+      "hypotheses": "The word has initial pair 00 and obeys the fixed substitution specified on the preceding manuscript line.",
+      "nonvacuity": "In the recursive cases, the inputs actually used precede the output. The residue-zero branch reads only the first input, establishing a total construction from the seed.",
+      "quantifiers": "The equations hold for every natural pair index q, and the recursion covers each natural output index by its residue modulo three.",
+      "scope_and_credit": "The manuscript fixes the word with prefix 00 used by Dekking and Keane on page 5 of their v1 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Position zero is included and position N is excluded from the prefix. The value at N equal to zero is outside the eventual portion of the limit.",
+      "clause": "one-letter-frequency",
+      "conclusion": "Filter.Tendsto to nhds of the real value one half asserts the existence of the frequency and that exact value.",
+      "definitions": "Finset.range N encodes zero through N minus one and filtering by tmFixed n equal to true selects exactly the letter-one positions.",
+      "dependencies": "The statement uses tmFixed, the Mathlib finite-set range, filter and cardinality, and the real filter topology. The separate proof uses the pinned result.",
+      "hypotheses": "The ratio uses the defined word with prefix 00, has real numerator and denominator, and represents the stated count for every positive N.",
+      "nonvacuity": "There are arbitrarily large positive prefix lengths, and the real count divided by each such length is defined.",
+      "quantifiers": "The atTop limit is taken over all natural prefix lengths and quantifies eventually over every such length for each real neighborhood of one half.",
+      "scope_and_credit": "This is the positive assertion of Conjecture 4 by Michel Dekking and Mike Keane. Trureturing’s fixed result proves exactly that assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first block reads indices zero and one. Finset.range N stops before N, and passing to the positive tail preserves atTop.",
+      "clause": "indexing-and-domain",
+      "conclusion": "The Lean encoding counts the same prefixes under the paper’s pairing convention and has the same limit over positive natural lengths.",
+      "definitions": "Bool encodes the two-letter alphabet. The 2q and 2q+1 input indices give the disjoint pairs and the real cast makes the normalized count a real ratio.",
+      "dependencies": "The indexing depends on natural-number arithmetic, the fixed-point recursion, and Mathlib’s finite ranges and real division.",
+      "hypotheses": "The alphabet, the zero-based starting pair, and the v1 table fix the stated convention. Positive N is the domain of the frequency ratio in the manuscript.",
+      "nonvacuity": "The pairs partition all natural positions and the prefix lengths form an unbounded set, so the encoding supplies every requested count.",
+      "quantifiers": "Natural numbers index the letters and prefixes, and each substitution step reads the consecutive pair starting at an even index.",
+      "scope_and_credit": "Page 1 gives the consecutive-pair convention, and pages 5–6 specialize it to Dekking and Keane’s v1 table and conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "906f90ef3d865fb639bbdb541b293e67bfadb0c7a275388da27c3205d12482d6",
+  "repository": "lean4human/L4H-20261210-191330-B285-DekkingKeaneTwoBlockThueMorseFrequencyV1",
+  "reviewer_operation": "site-review-s9e6Jr_b5_lgRaqL9YkxufJja1cOdMjvjCnvdTofssI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover every component of the fixed manuscript’s question. They encode the literal v1 substitution, the prefix 00 and its three recurrence equations, the binary alphabet and zero-based disjoint pair alignment, and the real prefix limit equal to one half. The original paper specifies the construction in Section 1 and on page 5 of Section 4 and states the complete conjecture on page 6. All of these restrictions and the conclusion are represented by the frozen target.",
+  "source_digest": "8525f2b9e5f0a88cf8135a9f0bd1211e55abee0cadb02b3a17ae1d8f8438e1c5",
+  "target_id": "proposition"
+}
