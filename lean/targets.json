@@ -24,6 +24,30 @@
           "value": "该猜想要求确定具有类似 Kolakoski 序列结构的指定二字母块替换不动点中 1 的精确极限占比。它是同节提出的更一般的词频问题中的单字母情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Positions zero and one encode the seed. The first recursive output at position two is true by the 00 image. The isolated Lean quotient at N = 0 does not affect the atTop limit.",
+        "correspondence": {
+          "conclusion": "The proposition asserts that the cardinality of the one positions in the length-N prefix divided by N converges to one half. Filter.Tendsto expresses existence with this prescribed limit.",
+          "correspondence": "The Boolean vectors encode the four literal images. For an output index 3q+r the residue r selects the first input, the second input, or the complement of the second input. Finset.range and filter encode the prefix and the letter predicate.",
+          "definitions": "Section 1 defines the action on successive disjoint pairs. Section 4, page 5, specifies the binary substitution table and the three zero-based recurrence equations. The frozen Lean definitions use Bool and Nat to encode this table and fixed word.",
+          "hypotheses": "The substitution is fixed to the v1 table and the sequence to its prefix 00. The ratio is evaluated in the reals along positive integer prefix lengths with all indices from zero up to the prefix length excluded at its upper endpoint.",
+          "reviewer": "site-review-s9e6Jr_b5_lgRaqL9YkxufJja1cOdMjvjCnvdTofssI",
+          "scope": "The target is the full positive statement of the numbered v1 Conjecture 4 for the fixed word with prefix 00. The four-word language questions and the general or specified longer-factor frequencies have independent source passages.",
+          "source_statement": "Conjecture 4 on page 6 of arXiv:2202.13548v1 asserts that the frequency of 1 in the word with initial pair 00 exists and equals one half."
+        },
+        "dependencies": "The target uses Mathlib for the natural recursion obligations, finite prefix counts and real filter convergence. The separate proof file imports the pinned upstream result for those same definitions.",
+        "domains": "Binary letters are encoded by Bool, positions and prefix lengths by Nat, output positions within each triple by Fin 3, and the counting quotient and limit by the reals.",
+        "evidence": {
+          "audit_sha256": "11124f05f420df785411f895ce37e9ae4be96ab432f3cdbd09a96772d1031eac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "906f90ef3d865fb639bbdb541b293e67bfadb0c7a275388da27c3205d12482d6"
+        },
+        "nonvacuity": "The four rows define a total substitution on binary pairs. The recursive input indices are strictly smaller in each branch, which gives a defined infinite word, and natural prefix lengths are unbounded.",
+        "preparer": "site-publication-7ee0a4b5edde1979ed5a1056b3f63deb364d9a6b",
+        "reviewer": "site-review-s9e6Jr_b5_lgRaqL9YkxufJja1cOdMjvjCnvdTofssI",
+        "source_sha256": "8525f2b9e5f0a88cf8135a9f0bd1211e55abee0cadb02b3a17ae1d8f8438e1c5",
+        "target_digest": "ab9c5bbdcc77de03b1decc35709b64a846c7580a9d289145d60ba91f5957c867"
+      },
       "source": {
         "authors": [
           "Michel Dekking",
@@ -35,7 +59,7 @@
         "revision": "7ee0a4b5edde1979ed5a1056b3f63deb364d9a6b",
         "sha256": "8525f2b9e5f0a88cf8135a9f0bd1211e55abee0cadb02b3a17ae1d8f8438e1c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab9c5bbdcc77de03b1decc35709b64a846c7580a9d289145d60ba91f5957c867"
     }
   }
